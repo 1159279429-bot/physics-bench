@@ -62,6 +62,20 @@ tasks.register("syncWebAssets", Sync) {
     into new File(generatedAssets, "www")
 }
 
-tasks.named("preBuild") {
+// 仅 Android 端：把手机横屏布局 CSS 追加到「构建副本」的 style.css 末尾。
+// 不改动仓库根 style.css，因此网页版 / 桌面 EXE 完全不受影响。
+def androidLandscapeCss = new File(rootProject.projectDir, "android-landscape.css")
+tasks.register("appendAndroidLandscapeCss") {
     dependsOn("syncWebAssets")
+    outputs.upToDateWhen { false }
+    doLast {
+        def target = new File(generatedAssets, "www/style.css")
+        target.append("\n", "UTF-8")
+        target.append(androidLandscapeCss.getText("UTF-8"), "UTF-8")
+        logger.lifecycle("Appended ${androidLandscapeCss.name} -> ${target}")
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn("syncWebAssets", "appendAndroidLandscapeCss")
 }
