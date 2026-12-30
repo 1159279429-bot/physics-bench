@@ -177,6 +177,9 @@ powershell -ExecutionPolicy Bypass -File desktop\build.ps1
 ├─ 第三方组件声明.txt  # 原创声明（B站 UP主 善恶潮汐）+ 第三方组件清单 + pywebview / PyInstaller / CPython 等许可证原文（也内嵌进 EXE）
 ├─ GitHub发布指南.md    # 写给作者的发版步骤（重新打包、提交、打标签、Release 附件、Pages）
 ├─ .gitignore      # 忽略 *.exe / 打包临时目录等（EXE 作为 Releases 附件分发，不进仓库）
+├─ privacy.html    # 隐私政策页（GitHub Pages 托管，供应用商店引用）
+├─ .github/workflows/android-apk.yml  # GitHub Actions：自动构建并签名 Android APK
+├─ android/        # Android 端工程（WebView 加载同一套离线网页；不申请任何权限、完全离线）
 ├─ assets/
 │  ├─ app_icon.ico # 应用图标（16/24/32/48/64/128/256 七个尺寸；EXE 资源、窗口、任务栏共用）
 │  ├─ app_icon.png # 512 px 应用图标 PNG（网页 favicon 用）
