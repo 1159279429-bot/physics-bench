@@ -10,7 +10,7 @@
 
 - 桌面版（Windows x64，单文件 EXE，约 14 MB）：[Releases 最新版](../../releases/latest) → 下载 `PhysicsBench-v1.0-win-x64.exe`（就是桌面版 `物理实验台.exe`，下载后可随意改名）
 - 在线版（GitHub Pages，免安装，浏览器直接打开）：<https://1159279429-bot.github.io/physics-bench/>
-- 文档：[CHANGELOG.md](CHANGELOG.md)（更新日志）· [LICENSE](LICENSE)（原创许可协议）· [第三方组件声明.txt](第三方组件声明.txt) · [GitHub发布指南.md](GitHub发布指南.md)（写给作者的发版步骤）
+- 文档：[CHANGELOG.md](CHANGELOG.md)（更新日志）· [LICENSE](LICENSE)（原创许可协议）· [第三方组件声明.txt](第三方组件声明.txt) · [GitHub发布指南.md](GitHub发布指南.md)（写给作者的发版步骤）· [隐私政策](https://1159279429-bot.github.io/physics-bench/privacy.html)
 
 ---
 
