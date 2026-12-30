@@ -1,0 +1,54 @@
+物理实验台 · Physics Bench 原创许可协议（非商业分享） v1.0
+Copyright © 2026 善恶潮汐（B站 UP主）  All rights reserved.
+================================================================================
+
+本协议适用于「物理实验台 · Physics Bench」项目的全部原创内容，包括但不限于：
+index.html、style.css、js/ 目录下的全部脚本、desktop/app.py、desktop/build.ps1、
+desktop/version_info.txt、assets/app_icon.ico、assets/app_icon.png、assets/cover.png、
+README.md、CHANGELOG.md 及其他文档中的原创文字。
+
+第三方组件（pywebview、PyInstaller、CPython 及其依赖等）不在本协议授权范围内，
+它们仍遵循各自的许可条款，详见《第三方组件声明.txt》。
+
+
+一、允许的使用（无需另行申请）
+--------------------------------------------------------------------------------
+1. 个人学习、研究与非商业教学：可以自由运行、复制、修改本项目，用于个人学习、
+   课堂教学、课后演示、教研活动等非商业用途。
+2. 分享与分发：可以原样或修改后分享给他人，但必须同时满足：
+   （1）保留本协议文件与《第三方组件声明.txt》的完整内容；
+   （2）保留原创署名「B站 UP主 善恶潮汐」以及程序界面中的署名信息；
+   （3）在分享页面、说明文档、视频简介等显著位置注明原作者（B站 UP主 善恶潮汐）
+        与本项目名称「物理实验台 · Physics Bench」；
+   （4）若修改了代码或界面，须说明「基于 物理实验台 · Physics Bench（作者：善恶潮汐）修改」。
+3. 学校、教研机构用于日常教学与教研（不向使用者收费）属于允许范围。
+
+
+二、禁止的使用（未经作者书面许可）
+--------------------------------------------------------------------------------
+1. 任何商业用途：包括但不限于出售、付费下载、捆绑销售、作为付费课程或付费软件的
+   赠品 / 组成部分、商业培训、在商业广告中演示、以本项目直接引流变现等；
+2. 抹去、遮挡、替换作者署名、原创声明、本协议或许可证声明；
+3. 将本项目或其修改版本以自己名义重新发布、申请软件著作权登记或申请商标；
+4. 使用「物理实验台 · Physics Bench」名称及本项目图标作为其他产品的名称或标识。
+
+
+三、其他
+--------------------------------------------------------------------------------
+1. 作者保留未在本协议中明示授予的一切权利。
+2. 本项目按「现状」提供，不附带任何明示或默示的担保（包括但不限于对适销性、
+   特定用途适用性的担保）。因使用本项目产生的任何直接或间接损失，作者不承担责任。
+3. 如需商业授权、定制开发或合作，请通过 B站（UP主：善恶潮汐）联系作者。
+4. 作者保留更新本协议的权利；更新后的协议自随项目发布之日起生效。
+
+
+ENGLISH SUMMARY
+--------------------------------------------------------------------------------
+This project is source-available for NON-COMMERCIAL use only.
+You may use, copy, modify and share it for personal, educational and other
+non-commercial purposes, provided that you keep the author credit
+"善恶潮汐 (Bilibili @善恶潮汐)" and this license intact, indicate changes,
+and do not remove or replace the attribution shown in the program.
+Commercial use, removing attribution, claiming authorship, or redistributing
+it under another name requires prior written permission from the author.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

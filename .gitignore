@@ -1,0 +1,23 @@
+# 打包产物（发布时作为 GitHub Releases 附件上传，不提交进仓库）
+/物理实验台.exe
+*.exe
+*.msi
+*.msix
+*.spec
+/dist/
+/build/
+/release/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# 编辑器 / 系统杂项
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

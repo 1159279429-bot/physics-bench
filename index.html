@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--
+  物理实验台 · Physics Bench —— 20 个离线交互式物理仿真
+  原创：B站 UP主 善恶潮汐（离线网页版与桌面 EXE 版均为原创作品）
+  原创声明与第三方组件声明：见页面「关于」弹窗、README.md 与同目录的 第三方组件声明.txt
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="善恶潮汐（B站 UP主）">
+<meta name="version" content="1.0">
+<title>物理实验台 · Physics Bench</title>
+<link rel="icon" type="image/png" href="assets/app_icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5dd0ff"/><stop offset="1" stop-color="#ffb454"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg1)" stroke-width="2.2"/>
+        <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="#5dd0ff" stroke-width="1.4" opacity=".75" transform="rotate(-24 24 24)"/>
+        <ellipse cx="24" cy="24" rx="21" ry="8" fill="none" stroke="#ffb454" stroke-width="1.4" opacity=".75" transform="rotate(38 24 24)"/>
+        <circle cx="24" cy="24" r="4.2" fill="url(#lg1)"/>
+      </svg>
+      <div class="brand-text">
+        <h1>物理实验台</h1>
+        <span>Physics Bench · 让公式动起来</span>
+      </div>
+      <button class="brand-credit" id="brand-credit" type="button" title="原创：B站 UP主 善恶潮汐 —— 点击查看原创声明与第三方组件声明">原创：B站 UP主 <b>善恶潮汐</b></button>
+    </div>
+    <div class="top-actions">
+      <span class="top-note" id="top-note"></span>
+      <button class="btn ghost" id="btn-about" title="关于与快捷键">关于</button>
+      <button class="btn ghost" id="btn-project" title="投影模式（F）">投影模式</button>
+      <button class="btn accent" id="btn-png" title="把当前画面存为 PNG">保存画面</button>
+    </div>
+  </header>
+
+  <main>
+    <nav id="sidebar" aria-label="实验列表"></nav>
+
+    <section id="stage">
+      <div id="stage-body">
+        <canvas id="cv"></canvas>
+
+        <div id="stage-head">
+          <span class="cat-chip" id="sim-cat"></span>
+          <h2 id="sim-title"></h2>
+          <p id="sim-desc"></p>
+        </div>
+
+        <div id="toolbar">
+          <button class="tbtn" id="btn-play" title="空格">暂停</button>
+          <button class="tbtn" id="btn-reset" title="R">重置</button>
+          <span class="tsep"></span>
+          <label class="tspeed">速度
+            <select id="sel-speed">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+          <span class="tsep"></span>
+          <span class="tclock" id="clock">0.00 s</span>
+        </div>
+
+        <div id="hint-keys">空格 暂停 · R 重置 · ← → 切换 · F 投影 · 拖动或输入时间回看任意时刻</div>
+        <div id="paused-flag">已暂停</div>
+      </div>
+
+      <div id="timeline" aria-label="时间轴">
+        <span class="tl-title">时间轴</span>
+        <button class="tl-btn" id="tl-prev" title="后退 0.1 秒">−0.1 s</button>
+        <span class="tl-time" id="tl-min">0.00 s</span>
+        <input type="range" id="tl-range" min="0" max="0" step="1" value="0" disabled aria-label="拖动查看任意时刻的状态">
+        <span class="tl-time" id="tl-max">0.00 s</span>
+        <button class="tl-btn" id="tl-next" title="前进 0.1 秒">+0.1 s</button>
+        <span class="tl-cur" id="tl-cur">t = 0.00 s</span>
+        <span class="tl-jump" title="手动输入时刻（秒），回车或点「跳转」即可到达那一刻">
+          <input type="number" id="tl-input" step="0.01" min="0" max="0" value="0.00" inputmode="decimal" aria-label="跳转到指定时刻（秒）">
+          <span class="tl-unit">s</span>
+          <button class="tl-btn" id="tl-go">跳转</button>
+        </span>
+        <button class="tl-btn accent" id="tl-live" title="回到已模拟到的最新时刻" disabled>回到最新</button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <section>
+        <h3><i></i>参数</h3>
+        <div id="params"></div>
+      </section>
+      <section>
+        <h3><i></i>实时读数</h3>
+        <div id="readouts"></div>
+      </section>
+      <section>
+        <h3><i></i>原理</h3>
+        <div id="info"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="about-mask" hidden>
+  <div id="about-box">
+    <button id="about-close" aria-label="关闭">×</button>
+    <h2>物理实验台 <small>Physics Bench · v1.0</small></h2>
+    <p class="about-lead">一套离线运行的交互式物理仿真合集：20 个经典物理情景，全部按真实物理方程实时计算，而不是预先录好的动画。拖动滑块——或者在滑块右侧的数值框里<b>直接输入数字</b>（回车确认）——改变参数，观察现象如何随之改变。画面下方的<b>时间轴</b>记录了已经模拟过的每一刻：拖动它，或者在时间轴右侧的输入框里<b>输入一个时刻（秒）</b>后点「跳转」，就能回到任意时刻，查看那一刻的画面、读数与轨迹。</p>
+    <div class="about-cols">
+      <div>
+        <h4>快捷键与操作</h4>
+        <ul>
+          <li><kbd>空格</kbd> 暂停 / 继续</li>
+          <li><kbd>R</kbd> 重置当前实验</li>
+          <li><kbd>←</kbd> <kbd>→</kbd> 上一个 / 下一个实验</li>
+          <li><kbd>F</kbd> 投影模式（适合课堂投屏）</li>
+          <li><kbd>Esc</kbd> 退出投影模式</li>
+          <li>拖动<b>时间轴</b>回看任意时刻；<b>−0.1 s / +0.1 s</b> 逐步回放；在时间轴输入框<b>输入时刻</b>后回车 / 点「跳转」；<b>回到最新</b>跳回当前</li>
+          <li>参数数值框支持<b>手动输入</b>：输入后回车（或点别处）生效，数值超范围会自动夹到端点</li>
+        </ul>
+      </div>
+      <div>
+        <h4>适合谁用</h4>
+        <ul>
+          <li>高中物理课堂演示：抛体、单摆、透镜、双缝……</li>
+          <li>课后自习：调参数，看读数，验证公式</li>
+          <li>好奇的人：双摆、干涉、多普勒，看着就舒服</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-credit">
+      <h4>原创声明</h4>
+      <p>「物理实验台 · Physics Bench」（离线网页版与桌面 EXE 版）由 B站 UP主 <b class="about-author">善恶潮汐</b> 原创制作：页面界面、20 个交互仿真的物理建模与绘制、时间轴确定性重放、应用图标均为原创，未使用任何第三方前端库、字体或网络资源。欢迎注明作者（B站 UP主 善恶潮汐）与出处后分享；未经作者许可，请勿用于商业售卖，或抹去署名后二次发布。</p>
+    </div>
+    <div class="about-third">
+      <h4>第三方组件声明（仅桌面版 EXE 用到）</h4>
+      <p>离线网页版<b>不含任何第三方代码</b>。桌面版 EXE 只是用开源组件完成「开一个原生窗口」与「打成单文件」，著作权归各自作者，完整许可证原文见项目里的 <code>第三方组件声明.txt</code>（也已随 EXE 内嵌）：</p>
+      <ul>
+        <li><b>pywebview</b> 6.2.1 — BSD 3-Clause，© 2014–2017 Roman Sirokov：创建原生窗口、调用系统 Edge WebView2 显示界面</li>
+        <li><b>PyInstaller</b> 6.22.3 — GPLv2+（含引导程序例外），© 2010–2023 PyInstaller Development Team：把程序打包成单文件 EXE</li>
+        <li><b>Python（CPython）</b> 3.13.16 — PSF License v2，© Python Software Foundation：内嵌运行时与标准库</li>
+        <li><b>pythonnet</b> 3.2.1、<b>clr_loader</b> 0.3.1 — MIT：pywebview 在 Windows 上调 .NET WinForms；<b>cffi</b>（MIT-0）、<b>pycparser</b>（BSD 3-Clause）是它的依赖</li>
+        <li><b>bottle</b> 0.13.5、<b>proxy_tools</b> 0.1.0 — MIT：pywebview 的依赖；<b>packaging</b>（Apache-2.0 或 BSD-2-Clause）、<b>typing_extensions</b>（PSF-2.0）、<b>setuptools</b>（MIT）是 PyInstaller 运行钩子带进来的传递依赖</li>
+        <li>EXE 里随 CPython 一起来的还有 OpenSSL（Apache-2.0）、libffi（MIT）与 Microsoft VC++ 运行库文件；pywebview 自带的 Microsoft.Web.WebView2.* 库版权归 Microsoft Corporation</li>
+        <li>界面渲染用的 <b>Microsoft Edge WebView2 Runtime</b> 是系统自带组件（Win11 默认自带），不属于本程序分发的内容</li>
+      </ul>
+    </div>
+    <p class="about-foot">纯 HTML + Canvas 实现，无需联网、无需安装。实验按「力学 · 波与振动 · 电磁 · 光学 · 热与统计」分类，共 20 个。v1.0 · © 2026 善恶潮汐 · 原创作品</p>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/mech.js"></script>
+<script src="js/waves.js"></script>
+<script src="js/em.js"></script>
+<script src="js/optics.js"></script>
+<script src="js/thermo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
