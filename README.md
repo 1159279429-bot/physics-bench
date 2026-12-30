@@ -8,7 +8,7 @@
 
 **下载与在线体验**
 
-- 桌面版（Windows x64，单文件 EXE，约 14 MB）：[Releases 最新版](../../releases/latest) → 下载 `物理实验台.exe`
+- 桌面版（Windows x64，单文件 EXE，约 14 MB）：[Releases 最新版](../../releases/latest) → 下载 `PhysicsBench-v1.0-win-x64.exe`（就是桌面版 `物理实验台.exe`，下载后可随意改名）
 - 在线版（GitHub Pages，免安装，浏览器直接打开）：<https://1159279429-bot.github.io/physics-bench/>
 - 文档：[CHANGELOG.md](CHANGELOG.md)（更新日志）· [LICENSE](LICENSE)（原创许可协议）· [第三方组件声明.txt](第三方组件声明.txt) · [GitHub发布指南.md](GitHub发布指南.md)（写给作者的发版步骤）
 
@@ -97,7 +97,7 @@ powershell -ExecutionPolicy Bypass -File desktop\build.ps1
 4. **折射与全反射：上下两种介质的折射率都能调**。原来上方固定为空气（n₂ = 1），现在拆成两个独立参数：**下方介质（入射）折射率 n₁**（默认 1.50 玻璃）与**上方介质（出射）折射率 n₂**（**默认 1.00，即空气**），范围都是 1.00–2.50、步长 0.01，各带一排「空气 1.00 / 水 1.33 / 玻璃 1.50 / 钻石 2.42」快捷预设，也都可以手动输入。公式、读数与画面同步改为通用形式：`n₁ sin θ₁ = n₂ sin θ₂`；**只有 n₁ > n₂（光密 → 光疏）才有临界角** `sin θc = n₂/n₁`，此时入射角超过 θc 才全反射（折射光消失、R = 100%）；n₁ < n₂（光疏 → 光密）时折射光靠向法线、永远不全反射（临界角显示 `—`）；n₁ = n₂ 时 θ₂ = θ₁、不偏折、R = 0（画面不再画反射光）。画面左上实时提示当前是「光密 → 光疏 / 光疏 → 光密 / 相同」，上下两层底色深浅随各自折射率变化。
 5. **桌面版 EXE + 新图标**：新增 `物理实验台.exe`（PyInstaller 单文件 + pywebview / WebView2 原生窗口，约 14 MB），内嵌全部界面资源，双击即用；新设计应用图标——深蓝底板上一个**青蓝（#5dd0ff）→ 暖橙（#ffb454）渐变的发光原子轨道徽记**（外圈渐变圆环 + 两条交叉椭圆轨道 + 发光球核 + 淡网格底纹，延续顶栏 brand 标志的视觉语言），超椭圆圆角、透明四角，输出 `assets/app_icon.ico`（16 / 24 / 32 / 48 / 64 / 128 / 256 七个尺寸）与 `assets/app_icon.png`（512 px），同时用作 EXE 资源图标、窗口标题栏 / 任务栏图标和网页 favicon（`<link rel="icon">`）。桌面版「保存画面」改走原生「另存为」对话框：`main.js` 检测到 `window.pywebview.api.save_png` 时调用启动器的 `Api.save_png`，保存后顶栏短暂提示「已保存：文件名」；浏览器路径保持不变。
 6. **原创声明 + 第三方组件声明（网页版与 EXE 版同步）**：顶栏新增「原创：B站 UP主 善恶潮汐」徽标（点击打开「关于」）；「关于」弹窗新增**原创声明**与**第三方组件声明**两个区块并标注 `© 2026 善恶潮汐 · 原创作品`；新增 `第三方组件声明.txt`（原创声明 + 按 EXE 实际打包内容逐项列出的第三方组件清单 + pywebview / PyInstaller / CPython 等的许可证原文 1400+ 行）；`index.html`、`style.css` 与 7 个 `js/*.js` 头部注释统一加上作者署名行；`README.md` 首尾同步补充（见第八节）；`desktop/build.ps1` 把 `第三方组件声明.txt` 一并 `--add-data` 内嵌进 EXE，重新打包后网页版与 EXE 版内容完全一致。
-7. **版本号定为 v1.0 + GitHub 发布准备**：版本号统一为 **1.0**——EXE 文件属性 `FileVersion` / `ProductVersion` 改为 `1.0`（`LegalCopyright` 填「Copyright © 2026 善恶潮汐」）、「关于」弹窗标题显示 `Physics Bench · v1.0`、落款 `v1.0 · © 2026 善恶潮汐 · 原创作品`、`<meta name="version" content="1.0">`、`desktop/app.py` 文档串注明 v1.0。新增 `LICENSE`（原创许可协议 · 非商业分享）、`CHANGELOG.md`（v1.0 起）、`.gitignore`（`*.exe` 不进仓库，桌面版改由 Releases 附件分发）、`GitHub发布指南.md`（发新版步骤）。GitHub 仓库 `1159279429-bot/physics-bench` 已推送 `main` 与标签 `v1.0`，Release `v1.0` 附 `物理实验台.exe`，GitHub Pages 由 `main` 分支根目录发布在线版。
+7. **版本号定为 v1.0 + GitHub 发布准备**：版本号统一为 **1.0**——EXE 文件属性 `FileVersion` / `ProductVersion` 改为 `1.0`（`LegalCopyright` 填「Copyright © 2026 善恶潮汐」）、「关于」弹窗标题显示 `Physics Bench · v1.0`、落款 `v1.0 · © 2026 善恶潮汐 · 原创作品`、`<meta name="version" content="1.0">`、`desktop/app.py` 文档串注明 v1.0。新增 `LICENSE`（原创许可协议 · 非商业分享）、`CHANGELOG.md`（v1.0 起）、`.gitignore`（`*.exe` 不进仓库，桌面版改由 Releases 附件分发）、`GitHub发布指南.md`（发新版步骤）。GitHub 仓库 `1159279429-bot/physics-bench` 已推送 `main` 与标签 `v1.0`，Release `v1.0` 附 `PhysicsBench-v1.0-win-x64.exe`（即桌面版 EXE），GitHub Pages 由 `main` 分支根目录发布在线版。
 
 ---
 
@@ -196,7 +196,7 @@ powershell -ExecutionPolicy Bypass -File desktop\build.ps1
    └─ thermo.js    # 热与统计 2 个：气体分子动理论 / 扩散与布朗运动
 ```
 
-> 仓库里**不含** `物理实验台.exe`（`.gitignore` 已忽略 `*.exe`）：桌面版从 GitHub Releases 页面下载（见文首链接）；下载仓库 ZIP 解压后双击 `index.html` 即可离线使用网页版。
+> 仓库里**不含** `物理实验台.exe`（`.gitignore` 已忽略 `*.exe`）：桌面版从 GitHub Releases 页面下载（附件名 `PhysicsBench-v1.0-win-x64.exe`，就是 `物理实验台.exe`，见文首链接）；下载仓库 ZIP 解压后双击 `index.html` 即可离线使用网页版。
 
 界面源码运行期不需要构建、打包或任何依赖；修改任意 `.js` 后刷新页面即可生效（想更新 EXE 再跑一次 `desktop/build.ps1`，发新版步骤见 `GitHub发布指南.md`）。
 
@@ -295,7 +295,7 @@ PB.add({
 12. **v1.0 版本号与 GitHub 发布核对（2026-12-30）**：
    - 重新打包（`desktop/build.ps1`）后的 `物理实验台.exe` 14,846,165 B；PowerShell `VersionInfo` 读回：FileVersion = `1.0`、ProductVersion = `1.0`（FileMajorPart 1 / FileMinorPart 0）、ProductName「物理实验台 · Physics Bench」、FileDescription「物理实验台 · Physics Bench —— 20 个交互式物理实验」、LegalCopyright「Copyright © 2026 善恶潮汐」、OriginalFilename「物理实验台.exe」、InternalName「PhysicsBench」。
    - 通过 WebView2 调试端口实测 EXE：`<meta name="version">` = `1.0`、「关于」弹窗标题 `物理实验台 Physics Bench · v1.0`、落款含 `v1.0 · © 2026 善恶潮汐 · 原创作品`、原创声明 / 第三方组件声明仍在、侧栏 20 个实验、`api` 仅 `save_png`、页面运行时错误 0。
-   - GitHub：仓库 `1159279429-bot/physics-bench`（公开）已推送 `main` 分支与 `v1.0` 标签；Release `v1.0` 附件 `物理实验台.exe`；GitHub Pages 从 `main` 分支根目录发布，在线地址 <https://1159279429-bot.github.io/physics-bench/>；仓库文件清单与 `.gitignore` 核对（EXE 未入仓库）。
+   - GitHub：仓库 `1159279429-bot/physics-bench`（公开）已推送 `main` 分支与 `v1.0` 标签；Release `v1.0` 附件 `PhysicsBench-v1.0-win-x64.exe`（与本地 `物理实验台.exe` 同一文件，14,846,165 B，SHA-256 `f1edd329…f5e5`）；GitHub Pages 从 `main` 分支根目录发布，在线地址 <https://1159279429-bot.github.io/physics-bench/>；仓库文件清单与 `.gitignore` 核对（EXE 未入仓库）。
 
 ---
 

@@ -51,11 +51,16 @@ git tag -a v1.1 -m "v1.1"
 git push origin main
 git push origin v1.1
 
-# 4) 建 Release 并上传 EXE 附件（说明可以写一段文字，或加 --generate-notes 自动生成）
-gh release create v1.1 "..\物理实验台.exe#物理实验台.exe" --title "v1.1 — 物理实验台 · Physics Bench" --notes "本次更新：…"
+# 4) 建 Release 并上传 EXE 附件
+#    命名约定：附件叫 PhysicsBench-v<版本>-win-x64.exe
+#    ⚠ gh 在 Windows 下上传「中文文件名」时，GitHub 上的附件名会变成 default.exe，
+#      所以先复制一份 ASCII 名字的临时副本再上传（*.exe 已被 .gitignore 忽略，不会进仓库）
+Copy-Item -LiteralPath ..\物理实验台.exe -Destination .\PhysicsBench-v1.1-win-x64.exe -Force
+gh release create v1.1 ".\PhysicsBench-v1.1-win-x64.exe" --title "v1.1 — 物理实验台 · Physics Bench" --notes "本次更新：…"
+Remove-Item -LiteralPath .\PhysicsBench-v1.1-win-x64.exe
 ```
 
-**不想敲命令**（用 GitHub Desktop）：打开本仓库 → 左下角填 Summary → Commit to main → Push origin → 在 History 里右键本次提交 → Create tag（填 `v1.1`）→ Push → 浏览器进仓库 Releases → Draft a new release → 选 `v1.1` 标签 → 把 `物理实验台.exe` 拖进附件区 → Publish release。
+**不想敲命令**（用 GitHub Desktop）：打开本仓库 → 左下角填 Summary → Commit to main → Push origin → 在 History 里右键本次提交 → Create tag（填 `v1.1`）→ Push → 浏览器进仓库 Releases → Draft a new release → 选 `v1.1` 标签 → 把 `物理实验台.exe` 拖进附件区（网页上传可以保留中文名，也可以手动把附件名改成 `PhysicsBench-v1.1-win-x64.exe`）→ Publish release。
 
 > 注意：GitHub 网页上传单个附件上限 2 GB，EXE 只有约 14 MB，直接传即可。
 
@@ -81,8 +86,9 @@ gh release create v1.1 "..\物理实验台.exe#物理实验台.exe" --title "v1.
 - [x] 重新打包 EXE（PE 版本 1.0）并放到 `..\物理实验台.exe`
 - [x] `git init -b main` + 首个提交 + 标签 `v1.0`
 - [x] `gh repo create` 创建公开仓库 `1159279429-bot/physics-bench` 并推送 `main` 与 `v1.0`
-- [x] `gh release create v1.0`，附件 `物理实验台.exe`
+- [x] `gh release create v1.0`，附件 `PhysicsBench-v1.0-win-x64.exe`（与本地 `物理实验台.exe` 同一文件，14,846,165 B，SHA-256 `f1edd329e573d2e4bcd8737ed73dfcaeada67dd06ff878d0d06db2d4dd87f5e5`）
 - [x] 开启 GitHub Pages（main / root）并验证在线版可访问
+- [x] 仓库 About 填好 Description / Website / Topics
 
 ## 六、以后要做的（其他平台，到时候再弄）
 
