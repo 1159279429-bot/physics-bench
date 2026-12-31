@@ -1,4 +1,0 @@
-// 物理实验台 · Physics Bench —— Android 端（WebView 离线外壳）
-plugins {
-    id 'com.android.application' version '8.7.3' apply false
-}
